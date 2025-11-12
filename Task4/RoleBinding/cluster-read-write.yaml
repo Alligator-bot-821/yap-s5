@@ -1,0 +1,12 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-read-write
+subjects:
+- kind: ServiceAccount
+  namespace: kube-system
+  name: writes
+roleRef:
+  kind: ClusterRole
+  name: cluster-read-write
+  apiGroup: rbac.authorization.k8s.io
